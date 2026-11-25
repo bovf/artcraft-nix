@@ -26,7 +26,7 @@ in {
   designcraft = craft "designcraft";
   wordcraft = craft "wordcraft";
   cadcraft = craft "cadcraft";
-  gridcraft = craft "gridcraft";
+  gridcraft = (craft "gridcraft").overrideAttrs (pkgs.callPackage ./gridcraft-checks.nix {});
   deckcraft = craft "deckcraft";
   soundcraft = craft "soundcraft";
   figcraft = craft "figcraft";

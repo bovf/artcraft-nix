@@ -36,6 +36,11 @@ Cargo test arguments remain intact. `checks.x86_64-linux.photocraft-check-enviro
 is the fast environment/policy regression gate. Missing kernel namespace support
 fails rather than disabling tests. No daemon settings or host mounts change.
 
+GridCraft's Linux integration tests use explicit Nix commands and runtime
+paths, not FHS paths such as `/bin/cat`. All eight confinement cases run;
+Landlock/seccomp and production launch policy are unchanged. See the
+[GridCraft build fix and limits](docs/releases-2026-11-25.md#gridcraft-on-nixos).
+
 FilmCraft0.14.0 fixes its development desktop MIME field upstream, so the obsolete
 0.8.0 patch is retired. All six unmodified helper-module tests pass in isolation;
 the source contract guards the upstream MIME consistency. PDFCraft0.15.0 follows

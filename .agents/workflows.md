@@ -142,6 +142,11 @@ its fast check verifies actual source memory-policy negatives and readable real
 constraints. Never disable its guards/tests or request global daemon sandbox changes
 merely to pass a build. [Current rationale](../docs/releases-2026-11-05.md).
 
+GridCraft 0.19.1's [Linux test fixtures](../docs/releases-2026-11-25.md#gridcraft-on-nixos)
+declare Nix executables, the ELF interpreter and read-only library paths.
+Keep all confinement assertions and `CI=1`; update or retire the zero-fuzz
+test patch based on upstream source, not by changing runtime policy.
+
 The explicit build array includes ArtCraft; ordinary checks intentionally exclude its non-free binary. Review upstream's license before building it and never publish its artifacts/cache without permission. Use a private Linux build environment and enough disk space; a full source build can take hours. `--keep-going` allows independent results but an eventual nonzero exit is **not** acceptance. Consume final command statuses and inspect failures, not only the last log line or a derivation evaluation.
 
 `nix flake check` checks the native system and cached outputs; it does not cross-build macOS or ARM. Use native ARM Linux/Darwin runners for build/runtime claims and the relevant `.#checks.SYSTEM` outputs. If such runners are unavailable, explicitly report evaluation-only coverage.
