@@ -10,7 +10,13 @@ This is an independent, reusable source-distribution flake for seventeen Storyto
 
 ## Current private update authority
 
-The 2026-11-05 operator approved all seventeen current Storytold releases, adding
+For 2026-11-25 the operator requests the complete stable release and dependency
+refresh on a new private branch, not main/mirrors nor machine activation.
+ArtCraft 0.41.1 code is now MIT/Apache-2.0, but its bundled assets keep the
+complete package/frontend excluded from consumer installations and binary caches.
+[Current release evidence](../docs/releases-2026-11-25.md).
+
+The historical 2026-11-05 operator approved all seventeen current Storytold releases, adding
 FigCraft/TextureCraft/MaterialCraft/Craft Anything. Build all apps locally, including
 non-free ArtCraft for permitted personal use only; retain its consumer/cache
 exclusions. The tested private `chore/update-craft-stack-2026-11-05` snapshot is now approved
@@ -35,7 +41,7 @@ Packages: `photocraft`, `artcraft`, `lightcraft`, `filmcraft`, `pdfcraft`, `vect
 
 ## Licensing and runtime boundaries
 
-Sixteen Craft codebases declare MIT/Apache-2.0; fonts have OFL notices and brand assets have separate restrictions. PDF OCR data is CC-BY-SA-4.0. Preserve all relevant notices. **ArtCraft is non-free, source-available, and not covered by a general binary-redistribution grant.** Its frontend is also marked non-free; direct outputs allow only `artcraft`/`artcraft-frontend`, while overlay consumers own their license policy. It is excluded from automatic free-package checks. Do not publish its binaries/cache/artifacts without permission.
+Sixteen Craft codebases declare MIT/Apache-2.0; fonts have OFL notices and brand assets have separate restrictions. PDF OCR data is CC-BY-SA-4.0. Preserve all relevant notices. **ArtCraft's code is dual-licensed at 0.41.1, but the complete package includes restricted assets and has no general binary-redistribution grant.** Its frontend is also marked non-free; direct outputs allow only `artcraft`/`artcraft-frontend`, while overlay consumers own their license policy. It is excluded from automatic free-package checks. Do not publish its binaries/cache/artifacts without permission.
 
 Linux wrappers supply graphics/window-system loaders, the D-Bus client library and Zenity file-dialog fallback, not host GPU drivers. The install-time [dialog runtime check](../tests/dialog-runtime.py) exercises both wrapper environments without starting an app; real isolated Open/Save checks are separate ([scope](../docs/linux-file-dialogs.md)). Audio hardware, portals, display servers, proprietary plugins and external services remain host/upstream concerns. Do not alter GPU drivers, activate a consumer system, expose a live desktop or read user documents/credentials merely to test packaging. Use private synthetic fixtures and explicit permission for real hardware/services.
 

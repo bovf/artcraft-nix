@@ -64,11 +64,16 @@ for name, source in sources.items():
         assert re.search(r"#[0-9a-f]{40}$", git_source), git_source
         assert git_source in git_hashes, (name, git_source)
         key = (package["name"], package["version"])
-        assert key not in git_keys or git_keys[key] == git_source, (name, key)
-        git_keys[key] = git_source
+        git_keys.setdefault(key, set()).add(git_source)
+    duplicates = {key for key, sources in git_keys.items() if len(sources) > 1}
+    assert bool(duplicates) == (name in {"effectcraft", "pdfcraft"}), (name, duplicates)
     assert name in locked_names, name
     if name == "artcraft":
-        assert (source / "LICENSE.md").is_file()
+        for notice in ("LICENSE-MIT", "LICENSE-APACHE", "NOTICE"):
+            assert (source / notice).stat().st_size > 0, notice
+        policy = (source / "NOTICE").read_text()
+        assert "Licensed under the MIT License or the Apache License" in policy
+        assert "Material not covered by the license above" in policy, "Review ArtCraft's bundled asset license before changing publication policy"
         assert (source / "frontend/package-lock.json").is_file()
         assert list((source / ".sqlx").glob("*.json")), "ArtCraft must ship offline SQL query metadata"
         config = json.loads((source / "crates/desktop/artcraft/tauri.conf.json").read_text())
@@ -97,7 +102,7 @@ for name, source in sources.items():
         if name == "pdfcraft":
             attribution = tomllib.loads((source / "ATTRIBUTION.toml").read_text())
             models = [m for m in attribution["fetched"] if m.get("kind") == "model"]
-            ocr_source = (source / "crates/ocr/src/lib.rs").read_text()
+            ocr_source = (source / "crates/ocr/src/ocrs.rs").read_text()
             model_names = set(re.findall(r'pub const (?:DETECTION|RECOGNITION)_MODEL: &str = "([^"]+)";', ocr_source))
             assert model_names == {"text-detection.onnx", "text-recognition.onnx"}
             assert {model["file"] for model in models} == model_names and len(models) == 2

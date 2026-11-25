@@ -19,13 +19,19 @@
 }: let
   config = builtins.fromJSON (builtins.readFile "${src}/crates/desktop/artcraft/tauri.conf.json");
   version = config.version;
+  installNotices = source: ''
+    for notice in LICENSE-MIT LICENSE-APACHE NOTICE; do
+      install -Dm644 ${source}/"$notice" "$out/share/doc/artcraft/$notice"
+    done
+  '';
   frontend = buildNpmPackage {
     pname = "artcraft-frontend";
     inherit version src;
     sourceRoot = "source/frontend";
-    npmDepsHash = "sha256-SFHNSKXd6geJ8qYSPSwZSnG+0wmMDVfbasOPWNyLr5A=";
+    npmDepsHash = "sha256-MEfbgOH529EzHJDKm+m9c+OPCp9kUPcPKRnwUAW9RbM=";
     npmFlags = ["--ignore-scripts" "--legacy-peer-deps"];
     makeCacheWritable = true;
+    # Upstream code is dual-licensed; its bundled assets are not all redistributable.
     meta.license = lib.licenses.unfree;
     env = {
       HUSKY = "0";
@@ -45,6 +51,7 @@
       mkdir -p "$out"
       cp -r apps/artcraft/dist/. "$out/"
       test -s "$out/index.html"
+      ${installNotices ".."}
       runHook postInstall
     '';
   };
@@ -77,10 +84,7 @@ in
     '';
     doCheck = true;
     postInstall =
-      ''
-        mkdir -p "$out/share/doc/artcraft"
-        cp LICENSE.md "$out/share/doc/artcraft/LICENSE.md"
-      ''
+      installNotices "."
       + lib.optionalString stdenv.hostPlatform.isLinux ''
         mkdir -p "$out/share/icons/hicolor/128x128/apps" "$out/share/applications"
         cp crates/desktop/artcraft/icons/128x128.png "$out/share/icons/hicolor/128x128/apps/artcraft.png"
@@ -90,11 +94,13 @@ in
     doInstallCheck = true;
     installCheckPhase = ''
       test -x "$out/bin/artcraft"
-      test -s "$out/share/doc/artcraft/LICENSE.md"
+      for notice in LICENSE-MIT LICENSE-APACHE NOTICE; do
+        cmp "$notice" "$out/share/doc/artcraft/$notice"
+      done
     '';
     passthru = {inherit frontend;};
     meta = {
-      description = "ArtCraft Tauri creative studio (non-free, source available)";
+      description = "ArtCraft Tauri creative studio (includes restricted third-party assets)";
       homepage = "https://github.com/storytold/artcraft";
       license = lib.licenses.unfree;
       platforms = ["x86_64-linux" "aarch64-linux" "aarch64-darwin"];
