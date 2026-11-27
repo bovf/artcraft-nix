@@ -16,11 +16,34 @@
           rustc = pkgs.rust-bin.stable."1.98.1".minimal;
         };
       });
+  # Match PDFCraft's Cargo C flag when nixpkgs links the system library instead.
+  # The app must clear OPENSSL_ia32cap before it explicitly initializes crypto.
+  pdfAwsLc =
+    if pkgs.stdenv.hostPlatform.isLinux && pkgs.stdenv.hostPlatform.isx86_64
+    then
+      pkgs.aws-lc.overrideAttrs (old: {
+        env =
+          (old.env or {})
+          // {NIX_CFLAGS_COMPILE = (old.env.NIX_CFLAGS_COMPILE or "") + " -DBORINGSSL_NO_STATIC_INITIALIZER";};
+        # The TLS runner's handshaker must initialize explicitly, like bssl_shim.
+        postPatch =
+          (old.postPatch or "")
+          + ''
+            substituteInPlace ssl/test/handshaker.cc \
+              --replace-fail '#include <openssl/bytestring.h>' $'#include <openssl/bytestring.h>\n#include <openssl/crypto.h>' \
+              --replace-fail '  TestConfig initial_config, resume_config, retry_config;' \
+                $'  CRYPTO_library_init();\n\n  TestConfig initial_config, resume_config, retry_config;'
+          '';
+      })
+    else pkgs.aws-lc;
 in {
   photocraft = craft "photocraft";
   lightcraft = craft "lightcraft";
   filmcraft = craft "filmcraft";
-  pdfcraft = craft "pdfcraft";
+  pdfcraft = (craft "pdfcraft").overrideAttrs (old: {
+    # The nixpkgs Cargo hook requires a packaged AWS-LC for PDF signing.
+    buildInputs = (old.buildInputs or []) ++ [pdfAwsLc];
+  });
   vectorcraft = craft "vectorcraft";
   effectcraft = craft "effectcraft";
   designcraft = craft "designcraft";

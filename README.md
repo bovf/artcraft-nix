@@ -41,6 +41,11 @@ paths, not FHS paths such as `/bin/cat`. All eight confinement cases run;
 Landlock/seccomp and production launch policy are unchanged. See the
 [GridCraft build fix and limits](docs/releases-2026-11-25.md#gridcraft-on-nixos).
 
+PDFCraft links the declared AWS-LC package for signing. On x86_64 Linux it
+uses PDFCraft's upstream deferred CPU initialization, without changing the
+system crypto library or disabling tests.
+[PDFCraft build verification](docs/releases-2026-11-25.md#pdfcraft-on-nixos).
+
 FilmCraft0.14.0 fixes its development desktop MIME field upstream, so the obsolete
 0.8.0 patch is retired. All six unmodified helper-module tests pass in isolation;
 the source contract guards the upstream MIME consistency. PDFCraft0.15.0 follows
