@@ -45,7 +45,7 @@
      let out = text(&o);
      if !cfg!(any(target_os = "linux", target_os = "macos")) {
          assert_eq!(o.status.code(), Some(2), "{out}");
-@@ -90,14 +102,14 @@
+@@ -92,14 +104,14 @@
      let outside = scratch("outside");
      let d = dir.to_string_lossy().into_owned();
      let allowed = dir.join("allowed.txt").to_string_lossy().into_owned();
@@ -62,7 +62,7 @@
      assert!(!o.status.success(), "{}", text(&o));
      assert!(!String::from_utf8_lossy(&o.stdout).contains("allowed text"), "{}", text(&o));
      std::fs::remove_dir_all(dir).unwrap();
-@@ -110,7 +122,7 @@
+@@ -112,7 +124,7 @@
      // On macOS that is the second stage started without `sandbox-exec`; on Linux the launcher never
      // uses that flag, and the same refusal must hold.
      let canary = scratch("canary");
@@ -71,7 +71,7 @@
      let probe = canary.join("allowed.txt").to_string_lossy().into_owned();
      // A dynamically linked `echo` needs the system's shared libraries and its loader.
      // The second stage takes the process the first looked at: here, the parent of what `cli` starts.
-@@ -125,7 +137,7 @@
+@@ -127,7 +139,7 @@
      for lib in ["/lib", "/lib64", "/usr/lib", "/usr/lib64"].into_iter().filter(|d| Path::new(d).exists()) {
          launch.extend(["--exec".to_string(), lib.into()]);
      }
@@ -80,7 +80,7 @@
      let o = cli(&launch.iter().map(String::as_str).collect::<Vec<_>>());
      let out = text(&o);
      assert_eq!(o.status.code(), Some(97), "{out}");
-@@ -152,30 +164,15 @@
+@@ -154,30 +166,15 @@
      }
      // A canary inside an allowed path is refused before anything runs, everywhere.
      let dir = canary.to_string_lossy().into_owned();
@@ -114,7 +114,27 @@
  }
 
  /// Confined, a program can't signal another process (this test, signal 0 delivering nothing), but can
-@@ -343,9 +340,7 @@
+@@ -282,8 +279,7 @@
+     let (mine, _) = std::os::unix::net::UnixStream::pair().unwrap();
+     let socket: std::os::fd::OwnedFd = mine.into();
+     let me = std::process::id().to_string();
+-    let o = Command::new(env!("CARGO_BIN_EXE_gridcraft-cli"))
+-        .args(["sandbox-check", "--read", &prefix, "--", &python, "-I", "-c", code, &me])
++    let o = cli_command(&["sandbox-check", "--read", &prefix, "--", &python, "-I", "-c", code, &me])
+         .stdin(std::process::Stdio::from(socket))
+         .output()
+         .unwrap();
+@@ -336,8 +332,7 @@
+     let (mine, _) = std::os::unix::net::UnixStream::pair().unwrap();
+     let socket: std::os::fd::OwnedFd = mine.into();
+     let me = std::process::id().to_string();
+-    let o = Command::new(env!("CARGO_BIN_EXE_gridcraft-cli"))
+-        .args(["sandbox-check", "--read", &prefix, "--", &python, "-I", "-c", code, &me])
++    let o = cli_command(&["sandbox-check", "--read", &prefix, "--", &python, "-I", "-c", code, &me])
+         .stdin(std::process::Stdio::from(socket))
+         .output()
+         .unwrap();
+@@ -449,9 +444,7 @@
      if !confines() {
          return;
      }
@@ -125,7 +145,7 @@
          .env("GRIDCRAFT_CONTROL_TOKEN", "secret-token")
          .env("AWS_SECRET_ACCESS_KEY", "secret-key")
          .env("LANG", "en_US.UTF-8")
-@@ -373,10 +368,11 @@
+@@ -479,10 +472,11 @@
      // The shell opens fd 9 (not close-on-exec) and then becomes the command, which inherits it. The
      // confined shell then tries to read through it, with a built-in: starting `cat` is refused. Not
      // fd 3: on macOS the system's libraries hold a socket of their own there under the sandbox.

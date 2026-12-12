@@ -1,0 +1,54 @@
+--- a/apps/vectorcraft-cli/src/perf.rs
++++ b/apps/vectorcraft-cli/src/perf.rs
+@@ -195,21 +195,24 @@
+     Ok((handle, segment))
+ }
+
+-/// Resident memory of this process in MB (`ps`), if available, with the most it has held so far
+-/// on Linux (`VmHWM` in `/proc/self/status`). The peak is None on macOS, which has no `/proc`.
++/// Read current and peak RSS together on Linux, without requiring `ps` in the sandbox.
++/// On hosts without that procfs reading, retain the existing `ps` fallback.
+ #[cfg(not(windows))]
+ fn rss_mb() -> Option<(f64, Option<f64>)> {
++    let status = std::fs::read_to_string("/proc/self/status").ok();
++    let peak = status.as_deref().and_then(|s| proc_memory_mb(s, "VmHWM:"));
++    if let Some(rss) = status.as_deref().and_then(|s| proc_memory_mb(s, "VmRSS:")) {
++        return Some((rss, peak));
++    }
+     let pid = std::process::id().to_string();
+     let out = std::process::Command::new("ps").args(["-o", "rss=", "-p", &pid]).output().ok().filter(|o| o.status.success())?;
+-    let peak = std::fs::read_to_string("/proc/self/status").ok().and_then(|status| vm_hwm_mb(&status));
+     String::from_utf8_lossy(&out.stdout).trim().parse::<f64>().ok().map(|kb| (kb / 1024.0, peak))
+ }
+
+-/// The peak resident set size in MB from the `VmHWM` line of a `/proc/<pid>/status` text, which
+-/// gives it in kB. It is None when the text has no `VmHWM` line in kB.
++/// Read a resident-memory field in kB from `/proc/<pid>/status` and convert it to MB.
+ #[cfg(any(not(windows), test))]
+-fn vm_hwm_mb(status: &str) -> Option<f64> {
+-    let kb = status.lines().find_map(|line| line.strip_prefix("VmHWM:"))?.trim().strip_suffix("kB")?.trim().parse::<f64>().ok()?;
++fn proc_memory_mb(status: &str, field: &str) -> Option<f64> {
++    let kb = status.lines().find_map(|line| line.strip_prefix(field))?.trim().strip_suffix("kB")?.trim().parse::<f64>().ok()?;
+     Some(kb / 1024.0)
+ }
+
+@@ -661,14 +664,13 @@
+         assert!(peak.is_some_and(|peak| peak > held - 16.0), "holding 64 MB: {held:.1} MB, after freeing it: {now:.1} MB, peak {peak:?}");
+     }
+
+-    /// `vm_hwm_mb` reads the peak resident set size from the `VmHWM` line of a status text that
+-    /// also has a `VmRSS` line.
+     #[test]
+-    fn vm_hwm_is_the_peak_resident_set_size() {
++    fn proc_status_distinguishes_current_and_peak_resident_memory() {
+         let status = "Name:\tvectorcraft-cli\nVmPeak:\t 2097152 kB\nVmSize:\t 1572864 kB\nVmHWM:\t  819200 kB\nVmRSS:\t  204800 kB\n";
+-        assert_eq!(vm_hwm_mb(status), Some(800.0));
+-        // A text without a `VmHWM` line gives no peak.
+-        assert_eq!(vm_hwm_mb("Name:\tkthreadd\nState:\tS (sleeping)\n"), None);
++        assert_eq!(proc_memory_mb(status, "VmHWM:"), Some(800.0));
++        assert_eq!(proc_memory_mb(status, "VmRSS:"), Some(200.0));
++        assert_eq!(proc_memory_mb("Name:\tkthreadd\nState:\tS (sleeping)\n", "VmHWM:"), None);
++        assert_eq!(proc_memory_mb("VmRSS:\t204800 bytes\n", "VmRSS:"), None);
+     }
+
+     /// A memory row ends with the peak when there is one; without a peak it ends with the value

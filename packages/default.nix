@@ -44,7 +44,9 @@ in {
     # The nixpkgs Cargo hook requires a packaged AWS-LC for PDF signing.
     buildInputs = (old.buildInputs or []) ++ [pdfAwsLc];
   });
-  vectorcraft = craft "vectorcraft";
+  vectorcraft = (craft "vectorcraft").overrideAttrs (old: {
+    patches = (old.patches or []) ++ [./vectorcraft-procfs-rss.patch];
+  });
   effectcraft = craft "effectcraft";
   designcraft = craft "designcraft";
   wordcraft = craft "wordcraft";
@@ -55,6 +57,9 @@ in {
   figcraft = craft "figcraft";
   texturecraft = craft "texturecraft";
   materialcraft = craft "materialcraft";
-  craft-anything = craft "craft-anything";
+  craft-anything = (craft "craft-anything").overrideAttrs (old: {
+    # The locked TLS dependency now uses system AWS-LC through the Cargo hook.
+    buildInputs = (old.buildInputs or []) ++ [pkgs.aws-lc];
+  });
   artcraft = pkgs.callPackage ./artcraft.nix {src = inputs.artcraft;};
 }

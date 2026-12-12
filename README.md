@@ -156,6 +156,14 @@ Read [agent context](.agents/AGENTS.md) and the [all-app update workflow](.agent
 
 On default-branch pushes, [GitLab CI](.gitlab-ci.yml) syncs the source branch to the configured GitHub and Codeberg mirrors using CI variables. It does not build packages, upload binaries or deploy anything.
 
+Craft Anything 0.7.0 links against the pinned nixpkgs AWS-LC package for its
+locked TLS dependency. PDFCraft's separate initialization fix remains scoped to
+PDFCraft. The library change does not enable a provider or change sandbox policy.
+Standalone ArtCraft Studio uses nixpkgs libgit2 and SQLite without vendoring or
+changing the consumer or cache exclusions. VectorCraft reads real Linux RSS
+and peak RSS from procfs in the CLI and its allocation regression; non-procfs
+hosts retain the existing `ps` fallback.
+
 ## Verified headless controls
 
 See the [historical capability matrix](docs/capabilities.md) and [previously tested paths/revisions](docs/capabilities.json). Twelve native synthetic MCP operations were tested against the previous snapshots, not these new releases; ArtCraft remains install-only. No GUI/provider/redistribution claim is added.

@@ -8,7 +8,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     photocraft = {
-      url = "github:storytold/photocraft/v0.23.1";
+      url = "github:storytold/photocraft/v0.24.5";
       flake = false;
     };
     artcraft = {
@@ -16,63 +16,63 @@
       flake = false;
     };
     lightcraft = {
-      url = "github:storytold/lightcraft/v0.21.1";
+      url = "github:storytold/lightcraft/v0.22.0";
       flake = false;
     };
     filmcraft = {
-      url = "github:storytold/filmcraft/v0.20.1";
+      url = "github:storytold/filmcraft/v0.21.1";
       flake = false;
     };
     pdfcraft = {
-      url = "github:storytold/pdfcraft/v0.22.0";
+      url = "github:storytold/pdfcraft/v0.23.2";
       flake = false;
     };
     vectorcraft = {
-      url = "github:storytold/vectorcraft/v0.24.1";
+      url = "github:storytold/vectorcraft/v0.25.3";
       flake = false;
     };
     effectcraft = {
-      url = "github:storytold/effectcraft/v0.25.1";
+      url = "github:storytold/effectcraft/v0.26.0";
       flake = false;
     };
     designcraft = {
-      url = "github:storytold/designcraft/v0.21.1";
+      url = "github:storytold/designcraft/v0.22.0";
       flake = false;
     };
     wordcraft = {
-      url = "github:storytold/wordcraft/v0.18.1";
+      url = "github:storytold/wordcraft/v0.21.0";
       flake = false;
     };
     cadcraft = {
-      url = "github:storytold/cadcraft/v0.20.1";
+      url = "github:storytold/cadcraft/v0.21.0";
       flake = false;
     };
     gridcraft = {
-      url = "github:storytold/gridcraft/v0.19.1";
+      url = "github:storytold/gridcraft/v0.20.0";
       flake = false;
     };
     deckcraft = {
-      url = "github:storytold/deckcraft/v0.18.1";
+      url = "github:storytold/deckcraft/v0.20.0";
       flake = false;
     };
     soundcraft = {
-      url = "github:storytold/soundcraft/v0.20.1";
+      url = "github:storytold/soundcraft/v0.21.0";
       flake = false;
     };
     figcraft = {
-      url = "github:storytold/figcraft/v0.18.1";
+      url = "github:storytold/figcraft/v0.20.0";
       flake = false;
     };
     texturecraft = {
-      url = "github:storytold/texturecraft/v0.6.1";
+      url = "github:storytold/texturecraft/v0.7.3";
       flake = false;
     };
     materialcraft = {
-      url = "github:storytold/materialcraft/v0.4.1";
+      url = "github:storytold/materialcraft/v0.5.0";
       flake = false;
     };
     craft-anything = {
-      url = "github:storytold/craft-anything/v0.6.1";
+      url = "github:storytold/craft-anything/v0.7.0";
       flake = false;
     };
     craft-fonts = {

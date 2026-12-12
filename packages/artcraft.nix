@@ -12,7 +12,9 @@
   gtk3,
   webkitgtk_4_1,
   libappindicator-gtk3,
+  libgit2,
   openssl,
+  sqlite,
   xdg-utils,
   makeDesktopItem,
   src,
@@ -75,7 +77,7 @@ in
       [pkg-config gitMinimal cmake perl makeWrapper rustPlatform.bindgenHook]
       ++ lib.optional stdenv.hostPlatform.isLinux wrapGAppsHook3;
     buildInputs =
-      [openssl]
+      [openssl libgit2 sqlite]
       ++ lib.optionals stdenv.hostPlatform.isLinux [gtk3 webkitgtk_4_1 libappindicator-gtk3];
     env.SQLX_OFFLINE = "true";
     preBuild = ''
