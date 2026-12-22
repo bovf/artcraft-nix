@@ -19,6 +19,10 @@ nix build .#checks.x86_64-linux.photocraft-check-environment --no-link
 | `photocraft-check-environment` | Linux-only check for PhotoCraft's cgroup v2 test wrapper, memory detector cases, and zero child capabilities |
 | Package `checkPhase` and `installCheckPhase` | Runs upstream Rust tests and `tests/dialog-runtime.py` wrapper checks when building free packages via `nix flake check` |
 
+LightCraft and PDFCraft now need Cargo vendor hashes: their locks contain
+identical crate names and versions at different Git revisions. The remaining
+native apps use per-source Git hashes. Recheck this split when bumping tags.
+
 ## What these checks do not cover
 
 - `artcraft` is excluded from automatic free-package checks because of its unfree bundled assets; build `nix build .#artcraft` explicitly when updating it.

@@ -35,6 +35,7 @@ A few packages carry targeted Nix build adaptations without changing app behavio
 - `gridcraft` patches its Linux sandbox integration tests to invoke Nix paths instead of FHS `/bin/cat`.
 - `vectorcraft` reads Linux RSS and peak RSS from `/proc/self/status` with a `ps` fallback.
 - `wordcraft` patches `harfbuzz-subset-sys` build paths inside vendored Cargo dependencies.
+- `lightcraft` and `pdfcraft` use full Cargo vendor hashes to keep same-version Git crates at different revisions distinct.
 
 Some upstream releases show self-update prompts inside the GUI. Update the pinned tags in `flake.nix` and rebuild instead of replacing Nix store binaries.
 

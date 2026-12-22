@@ -8,7 +8,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     photocraft = {
-      url = "github:storytold/photocraft/v0.24.5";
+      url = "github:storytold/photocraft/v0.24.6";
       flake = false;
     };
     artcraft = {
@@ -16,7 +16,7 @@
       flake = false;
     };
     lightcraft = {
-      url = "github:storytold/lightcraft/v0.22.0";
+      url = "github:storytold/lightcraft/v0.23.0";
       flake = false;
     };
     filmcraft = {
@@ -28,15 +28,15 @@
       flake = false;
     };
     vectorcraft = {
-      url = "github:storytold/vectorcraft/v0.25.3";
+      url = "github:storytold/vectorcraft/v0.27.0";
       flake = false;
     };
     effectcraft = {
-      url = "github:storytold/effectcraft/v0.26.0";
+      url = "github:storytold/effectcraft/v0.27.0";
       flake = false;
     };
     designcraft = {
-      url = "github:storytold/designcraft/v0.22.0";
+      url = "github:storytold/designcraft/v0.23.0";
       flake = false;
     };
     wordcraft = {
@@ -44,7 +44,7 @@
       flake = false;
     };
     cadcraft = {
-      url = "github:storytold/cadcraft/v0.21.0";
+      url = "github:storytold/cadcraft/v0.22.1";
       flake = false;
     };
     gridcraft = {
@@ -60,11 +60,11 @@
       flake = false;
     };
     figcraft = {
-      url = "github:storytold/figcraft/v0.20.0";
+      url = "github:storytold/figcraft/v0.21.0";
       flake = false;
     };
     texturecraft = {
-      url = "github:storytold/texturecraft/v0.7.3";
+      url = "github:storytold/texturecraft/v0.7.4";
       flake = false;
     };
     materialcraft = {

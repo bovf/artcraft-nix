@@ -66,7 +66,7 @@ for name, source in sources.items():
         key = (package["name"], package["version"])
         git_keys.setdefault(key, set()).add(git_source)
     duplicates = {key for key, sources in git_keys.items() if len(sources) > 1}
-    assert bool(duplicates) == (name in {"effectcraft", "pdfcraft"}), (name, duplicates)
+    assert bool(duplicates) == (name in {"lightcraft", "pdfcraft"}), (name, duplicates)
     assert name in locked_names, name
     if name == "artcraft":
         for notice in ("LICENSE-MIT", "LICENSE-APACHE", "NOTICE"):
