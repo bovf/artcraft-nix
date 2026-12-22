@@ -33,7 +33,7 @@ A few packages carry targeted Nix build adaptations without changing app behavio
 - `craft-anything` links pinned `aws-lc`; `artcraft` links system `libgit2` and `sqlite`.
 - `photocraft` runs Linux tests inside an unprivileged user/network/cgroup namespace with a read-only cgroup v2 view and dropped capabilities.
 - `gridcraft` patches its Linux sandbox integration tests to invoke Nix paths instead of FHS `/bin/cat`.
-- `vectorcraft` reads Linux RSS and peak RSS from `/proc/self/status` with a `ps` fallback.
+- `vectorcraft` uses upstream's Rust 1.100.0 toolchain and reads Linux RSS and peak RSS from `/proc/self/status` with a `ps` fallback.
 - `wordcraft` patches `harfbuzz-subset-sys` build paths inside vendored Cargo dependencies.
 - `lightcraft` and `pdfcraft` use full Cargo vendor hashes to keep same-version Git crates at different revisions distinct.
 
@@ -69,7 +69,7 @@ Direct package selection uses this flake's pinned nixpkgs and Rust toolchain:
 }
 ```
 
-You can also apply `inputs.artcraft-nix.overlays.default` and install `pkgs.photocraft`, `pkgs.figcraft`, and so on. The overlay uses your nixpkgs toolchain except for PDFCraft's paired Rust 1.98.1 compiler. Following another nixpkgs revision requires a compatible Rust toolchain (Rust 1.95+ for most apps, 1.97+ for Craft Anything) and a fresh build check.
+You can also apply `inputs.artcraft-nix.overlays.default` and install `pkgs.photocraft`, `pkgs.figcraft`, and so on. The overlay uses your nixpkgs toolchain except for PDFCraft (Rust 1.98.1) and VectorCraft (Rust 1.100.0). Following another nixpkgs revision requires a compatible Rust toolchain (Rust 1.95+ for most apps, 1.97+ for Craft Anything) and a fresh build check.
 
 ## ArtCraft licensing
 

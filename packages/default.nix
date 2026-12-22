@@ -2,18 +2,22 @@
   pkgs,
   inputs,
 }: let
+  pinnedRust = {
+    # LLVM 21 in nixpkgs Rust 1.99 rejects RTen's AVX512 intrinsic.
+    pdfcraft = pkgs.rust-bin.stable."1.98.1".minimal;
+    # VectorCraft 0.27 requires 1.100; match the release's rust-toolchain.toml.
+    vectorcraft = pkgs.rust-bin.stable."1.100.0".minimal;
+  };
   craft = name:
     pkgs.callPackage ./craft.nix ({
         pname = name;
         src = inputs.${name};
         fonts = inputs.craft-fonts;
       }
-      // pkgs.lib.optionalAttrs (name == "pdfcraft") {
-        # nixpkgs Rust 1.99.0/LLVM 21 still rejects RTen's AVX512 intrinsic.
-        # Keep upstream source intact; use the paired official compiler/std instead.
+      // pkgs.lib.optionalAttrs (builtins.hasAttr name pinnedRust) {
         rustPlatform = pkgs.makeRustPlatform {
-          cargo = pkgs.rust-bin.stable."1.98.1".minimal;
-          rustc = pkgs.rust-bin.stable."1.98.1".minimal;
+          cargo = pinnedRust.${name};
+          rustc = pinnedRust.${name};
         };
       });
   # Match PDFCraft's Cargo C flag when nixpkgs links the system library instead.
