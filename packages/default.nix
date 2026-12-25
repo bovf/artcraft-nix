@@ -8,11 +8,20 @@
     # VectorCraft 0.27 requires 1.100; match the release's rust-toolchain.toml.
     vectorcraft = pkgs.rust-bin.stable."1.100.0".minimal;
   };
+  # GridCraft 0.20 requires eight fields and excludes Noto CJK, including the new UI faces.
+  gridcraftFonts = pkgs.runCommand "gridcraft-fonts" {} ''
+    mkdir "$out"
+    cp -R --no-preserve=mode ${inputs.craft-fonts}/{ATTRIBUTION.md,fonts} "$out/"
+    sed -e '/ | fonts\/ui\//d' -e 's/ | ui$//' ${inputs.craft-fonts}/fonts/manifest.txt > "$out/fonts/manifest.txt"
+  '';
   craft = name:
     pkgs.callPackage ./craft.nix ({
         pname = name;
         src = inputs.${name};
-        fonts = inputs.craft-fonts;
+        fonts =
+          if name == "gridcraft"
+          then gridcraftFonts
+          else inputs.craft-fonts;
       }
       // pkgs.lib.optionalAttrs (builtins.hasAttr name pinnedRust) {
         rustPlatform = pkgs.makeRustPlatform {

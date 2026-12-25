@@ -41,7 +41,7 @@ for manifest in sorted((fonts / "fonts").glob("*manifest.txt")):
         if not line.strip() or line.startswith("#"):
             continue
         fields = [field.strip() for field in line.split("|")]
-        assert len(fields) >= 8, (manifest, line)
+        assert len(fields) == 8 or (len(fields) == 9 and fields[8] == "ui"), (manifest, line)
         _, _, font, _, licence, notice, sha256, *_ = fields
         assert licence == "OFL-1.1", font
         assert (fonts / notice).is_file(), notice
@@ -66,7 +66,7 @@ for name, source in sources.items():
         key = (package["name"], package["version"])
         git_keys.setdefault(key, set()).add(git_source)
     duplicates = {key for key, sources in git_keys.items() if len(sources) > 1}
-    assert bool(duplicates) == (name in {"lightcraft", "pdfcraft"}), (name, duplicates)
+    assert bool(duplicates) == (name == "pdfcraft"), (name, duplicates)
     assert name in locked_names, name
     if name == "artcraft":
         for notice in ("LICENSE-MIT", "LICENSE-APACHE", "NOTICE"):

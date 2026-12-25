@@ -16,7 +16,7 @@
       flake = false;
     };
     lightcraft = {
-      url = "github:storytold/lightcraft/v0.23.0";
+      url = "github:storytold/lightcraft/v0.24.0";
       flake = false;
     };
     filmcraft = {
@@ -40,7 +40,7 @@
       flake = false;
     };
     wordcraft = {
-      url = "github:storytold/wordcraft/v0.21.0";
+      url = "github:storytold/wordcraft/v0.22.0";
       flake = false;
     };
     cadcraft = {
@@ -68,7 +68,7 @@
       flake = false;
     };
     materialcraft = {
-      url = "github:storytold/materialcraft/v0.5.0";
+      url = "github:storytold/materialcraft/v0.5.1";
       flake = false;
     };
     craft-anything = {

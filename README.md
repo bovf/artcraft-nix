@@ -32,10 +32,10 @@ A few packages carry targeted Nix build adaptations without changing app behavio
 - `pdfcraft` pairs with Rust 1.98.1 to avoid an AVX-512 intrinsic mismatch in newer LLVM builds, bundles hash-verified ONNX OCR models (CC-BY-SA-4.0), and links pinned `aws-lc`.
 - `craft-anything` links pinned `aws-lc`; `artcraft` links system `libgit2` and `sqlite`.
 - `photocraft` runs Linux tests inside an unprivileged user/network/cgroup namespace with a read-only cgroup v2 view and dropped capabilities.
-- `gridcraft` patches its Linux sandbox integration tests to invoke Nix paths instead of FHS `/bin/cat`.
+- `gridcraft` uses an eight-column view of the font manifest without the new Noto CJK UI faces, preserving its upstream parser and asset policy. Its Linux sandbox tests invoke Nix paths instead of FHS `/bin/cat`.
 - `vectorcraft` uses upstream's Rust 1.100.0 toolchain and reads Linux RSS and peak RSS from `/proc/self/status` with a `ps` fallback.
-- `wordcraft` patches `harfbuzz-subset-sys` build paths inside vendored Cargo dependencies.
-- `lightcraft` and `pdfcraft` use full Cargo vendor hashes to keep same-version Git crates at different revisions distinct.
+- `lightcraft` and `wordcraft` patch `harfbuzz-subset-sys` build paths inside vendored Cargo dependencies.
+- `pdfcraft` uses a full Cargo vendor hash to keep same-version Git crates at different revisions distinct.
 
 Some upstream releases show self-update prompts inside the GUI. Update the pinned tags in `flake.nix` and rebuild instead of replacing Nix store binaries.
 
